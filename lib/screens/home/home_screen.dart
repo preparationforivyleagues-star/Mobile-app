@@ -646,18 +646,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
   // --- UI Component: App Drawer ---
   Widget _buildDrawer(BuildContext context, String Function(String) tr) {
+    void closeDrawer() => Scaffold.maybeOf(context)?.closeDrawer();
+
     return AppDrawer(
       items: [
         AppDrawerItem(
           icon: Icons.home_outlined,
           title: 'Home',
-          onTap: () => Navigator.pop(context),
+          onTap: closeDrawer,
         ),
         AppDrawerItem(
           icon: Icons.calendar_today_outlined,
           title: 'Smart Scheduler',
           onTap: () {
-            Navigator.pop(context);
+            closeDrawer();
             Navigator.push(context, MaterialPageRoute(builder: (_) => SmartSchedulerScreen()));
           },
         ),
@@ -665,7 +667,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           icon: Icons.auto_awesome_outlined,
           title: 'Stremini Agent',
           onTap: () {
-            Navigator.pop(context);
+            closeDrawer();
             Navigator.push(context, MaterialPageRoute(builder: (_) => StreminiAgentScreen()));
           },
         ),
@@ -673,23 +675,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           icon: Icons.chat_bubble_outline,
           title: 'Quick Chat',
           onTap: () {
-            Navigator.pop(context);
+            closeDrawer();
             Navigator.push(context, MaterialPageRoute(builder: (_) => ChatScreen()));
           },
         ),
         AppDrawerItem(
           icon: Icons.keyboard_outlined,
           title: 'AI Keyboard',
-          onTap: () {
-            Navigator.pop(context);
-            ref.read(keyboardServiceProvider).openKeyboardSettingsActivity();
+          onTap: () async {
+            closeDrawer();
+            await _openKeyboardSetup();
           },
         ),
         AppDrawerItem(
           icon: Icons.settings_outlined,
           title: tr('settings'),
           onTap: () {
-            Navigator.pop(context);
+            closeDrawer();
             Navigator.push(context, MaterialPageRoute(builder: (_) => SettingsScreen()));
           },
         ),
@@ -697,7 +699,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           icon: Icons.help_outline,
           title: 'Contact Us',
           onTap: () {
-            Navigator.pop(context);
+            closeDrawer();
             Navigator.push(context, MaterialPageRoute(builder: (_) => ContactUsScreen()));
           },
         ),
@@ -705,7 +707,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           icon: Icons.logout_outlined,
           title: 'Sign Out',
           onTap: () {
-            Navigator.pop(context);
+            closeDrawer();
             ref.read(authProvider.notifier).signOut();
           },
         ),
